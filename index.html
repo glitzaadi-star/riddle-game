@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🧠Riddle Game🧠</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+button, input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+}
+button:hover {
+    background-color: #45a049;
+}
+#feedback {
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🧩 Riddle Game</h1>
+    <p>Score: <span id="score">0</span></p>
+    <p id="riddle">Click "Next Riddle" to start!</p>
+    <input type="text" id="answer-input" placeholder="Type your answer here" autofocus>
+    <button id="check-answer">Submit Answer</button>
+    <button id="hint-button">Hint</button>
+    <button id="next-riddle">Next Riddle</button>
+    <p id="feedback"></p>
+</div>
+
+<script>
+let riddles = [
+    {question:"Main bina pair ke chal sakta hoon, bina muh ke bol sakta hoon. Main kya hoon?", answer:"echo", hint:"Aap mujhe caves ya mountains me sun sakte ho."},
+    {question:"Do fathers aur do sons fishing gaye. Har ek ne ek fish pakdi, lekin sirf 3 fish mili. Kaise?", answer:"grandfather father son", hint:"Socho generations ke baare me."},
+    {question:"Ek room hai jisme light kabhi nahi jaati. Kaun sa room hai?", answer:"mushroom", hint:"Khana khane me bhi milta hai."},
+    {question:"Main pani me reh sakta hoon, lekin gila nahi hota. Main kya hoon?", answer:"shadow", hint:"Aapko apne sath har jagah milega."},
+    {question:"Kaun si cheez jitni jyada share karoge, utni jyada milti hai?", answer:"happiness", hint:"Emotions ke baare me socho."}
+];
+
+let currentRiddle = {};
+let score = 0;
+
+function getRandomRiddle() {
+    const randomIndex = Math.floor(Math.random() * riddles.length);
+    currentRiddle = riddles[randomIndex];
+    document.getElementById('riddle').textContent = currentRiddle.question;
+    document.getElementById('answer-input').value = '';
+    document.getElementById('feedback').textContent = '';
+}
+
+function checkAnswer() {
+    const userAnswer = document.getElementById('answer-input').value.toLowerCase().trim();
+    if (!userAnswer) return;
+    if(userAnswer === currentRiddle.answer.toLowerCase()){
+        document.getElementById('feedback').textContent = "✅ Correct!";
+        score++;
+        document.getElementById('score').textContent = score;
+    } else {
+        document.getElementById('feedback').textContent = "❌ Wrong! Try again.";
+    }
+}
+
+function showHint() {
+    document.getElementById('feedback').textContent = "💡 Hint: " + currentRiddle.hint;
+}
+
+document.getElementById('next-riddle').addEventListener('click', getRandomRiddle);
+document.getElementById('check-answer').addEventListener('click', checkAnswer);
+document.getElementById('hint-button').addEventListener('click', showHint);
+</script>
+</body>
+</html>
